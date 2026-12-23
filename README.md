@@ -1,108 +1,109 @@
 # Compass & Ink
 
-A website that understands the job you want to do and points you to the right AI tool, the right plan for your budget, and a better way to ask it.
+Tell us the job. We point you to the right AI tool, the right plan for your budget, a better prompt, and the privacy facts you need.
 
-Built as a static site (HTML, CSS, JavaScript and JSON), so it runs free on GitHub Pages with no server.
+A static website: HTML, CSS, JavaScript and one JSON data file. It runs free on GitHub Pages, needs no server, and never sends what visitors type anywhere.
+
+## What the site does
+
+| Tab | What it is for |
+|---|---|
+| **Pick** → Quick | Tap a task such as "Write a PDF", "Create a picture" or "Edit a video". You are sent to the best tool for it, with a runner-up and a ready prompt. |
+| **Pick** → Deep | Describe the idea in detail. The site compares the tools, shows a chart of which is best for which part, explains why the second choice is a good backup, and writes the prompt. |
+| **Tools** | Every tool in plain words, with scores per task, privacy level, and the date it was last checked. Filter by type. |
+| **Learn** | Eleven lessons on how AI models are trained, tokens, context windows, knowledge cutoffs, hallucinations, specialist tools, plans and prompts. |
+| **Privacy** | Six golden rules, and for each tool: whether it trains on your data, where it is processed, how long it is kept, and which data types are OK. Every claim is cited to an official source. |
+| **Updates** | Last-checked dates, what is currently known for each tool, and news. |
 
 ## Project structure
 
 ```
 compass-ink/
-├── index.html            Page layout and the five tabs
+├── index.html          Layout: five tabs, mobile bottom bar
 ├── assets/
-│   ├── style.css         Look and feel (colours at the top)
-│   └── app.js            Advisor logic and rendering (no need to edit for content)
+│   ├── style.css       Design system (colours at the top of the file)
+│   └── app.js          Routing, scoring, charts, prompt writer. Rarely needs editing.
 └── data/
-    └── models.json       ALL the content: tools, scores, prices, privacy, news, lessons
+    └── models.json     ALL the content: tools, scores, privacy, sources, lessons, news
 ```
 
 ## Run it on your computer
 
-Browsers block loading the data file when you double-click `index.html`, so run a small local server:
+Browsers block loading `models.json` if you double-click `index.html`. Use a local server:
 
 ```bash
 cd compass-ink
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000 in your browser.
+Open http://localhost:8000 and test on your phone by opening your computer's address on the same Wi-Fi (for example http://192.168.1.20:8000).
 
 ## Publish on GitHub Pages
 
-1. Create a new repository on GitHub, for example `compass-ink`. Set it to **Public** (GitHub Pages is free for public repos).
-2. Upload the contents of the `compass-ink` folder (drag and drop on the repository page works) and commit.
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-5. After a minute your site is live at `https://YOUR-USERNAME.github.io/compass-ink/`.
+1. Create a repository, for example `compass-ink`, set to **Public**.
+2. Upload the files inside the `compass-ink` folder (drag and drop works) and commit.
+3. Open **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
+4. The site is live at `https://YOUR-USERNAME.github.io/compass-ink/` after about a minute.
 
 ## Editing without coding
 
-Almost everything is in `data/models.json`. On GitHub, open that file and click the pencil icon. Then:
+Open `data/models.json` on GitHub and click the pencil icon.
 
-| I want to... | Where | What to do |
+| I want to... | Edit this | Notes |
 |---|---|---|
-| Update a price or limit | `models` → the tool | Change `price_note` |
-| Change what a tool is good at | `models` → the tool | Edit `best_for`, `strengths`, `watch_out` |
-| Re-score a tool | `models` → `scores` | Numbers 0 to 5 per task type (0 = poor, 5 = excellent) |
-| Mark a tool as checked | `models` → the tool | Set `"verified": true` |
-| Add a new tool | `models` | Copy an existing block, give it a new `id`, fill the fields |
-| Change privacy info | `models` → `privacy` | Set `level` (0 to 5) and `notes` |
-| Add news | `news` | Copy a block, change `date`, `tag`, `title`, `text` |
-| Add or change a lesson | `lessons` | Copy a block, change `title`, `paragraphs`, `try` |
-| Change a prompt template | `categories` → `template` | Use `{task}` where the visitor's text goes, and `[brackets]` for things they should fill in |
-| Add a new task type | `categories` | Add an entry with `id`, `label`, `short`, `keywords`, `template`, `why`, then add a score for it in each model |
+| Change a price or plan | `models` → `price_note` | Short text |
+| Re-score a tool | `models` → `scores` | 0 to 5 for each task id. Missing task = 0 |
+| Change what a tool is good at | `best_for`, `why_pick`, `strengths`, `watch_out` | Plain English, one idea per item |
+| Update privacy facts | `privacy` → `training`, `location`, `retention`, `notes` | Keep it to what the official policy says |
+| Add or change a source | `sources` (top of file) and the tool's `privacy.sources` list | Each source gets a number automatically |
+| Mark a tool as checked | `verified: true` and set `last_checked` | Removes the "to be verified" label |
+| Update what is known | `latest_known` | Shown on the Updates tab |
+| Add a tool | copy a block in `models`, change `id`, fill the fields | `group` decides which filter shows it |
+| Add a lesson | copy a block in `lessons` | `paragraphs`, optional `example`, optional `try` |
+| Add news | copy a block in `news` | Remove the `"example": true` items when real news exists |
+| Change a prompt template | `categories` → `template` | `{task}` is where the visitor's text goes; `[brackets]` are things to fill in |
+| Add a new quick task | `quick_tasks` | `id`, `icon`, `label`, and an existing `category` |
 
-Commit the change and the site updates in about a minute.
+Commit the change and the site updates within a minute.
 
 ### Score guide
 
-- `5` = best in class for that task
-- `4` = very good
-- `3` = adequate
-- `2` = weak
-- `1` = poor, avoid for that task
+- 5 best in class, 4 very good, 3 adequate, 2 weak, 1 poor.
 
-### Adding a model: template
+### Privacy levels
 
-```json
-{
-  "id": "unique-short-id",
-  "name": "Public name",
-  "provider": "Company",
-  "tier": "free | low | mid | high",
-  "verified": false,
-  "best_for": "One plain sentence.",
-  "why_pick": "Two or three plain sentences explaining when to choose it.",
-  "strengths": ["...", "..."],
-  "watch_out": ["...", "..."],
-  "privacy": { "level": 3, "notes": "Plain-language summary of the data policy." },
-  "price_note": "Short price summary. Check the official site.",
-  "url": "https://official-site.example",
-  "scores": { "writing": 3, "code": 3, "research": 3, "documents": 3, "images": 3, "analysis": 3, "learning": 3, "brainstorm": 3, "conversation": 3 }
-}
-```
+- 0 unknown or not verified yet
+- 1 high concern: its policy or data location should make you cautious
+- 2 be careful
+- 3 standard protections, check the settings
+- 4 strong controls, business plans are safer still
+- 5 strongest controls
 
-The `scores` object must contain all nine categories: `writing`, `code`, `research`, `documents`, `images`, `analysis`, `learning`, `brainstorm`, `conversation`.
+`ok_for` lists the information types a tool is suitable for: `public`, `personal`, `confidential`. The Deep Pick filters out tools without strong controls when the information is confidential.
 
-## Important: check the facts before publishing
+## Before you publish: the verification checklist
 
-- Model names, prices, usage limits and privacy terms change often. The entries marked `"verified": false` (ChatGPT, Gemini, Perplexity, Mistral, DeepSeek and the two Sakana AI entries) still need to be checked against each company's official page.
-- The two Sakana AI entries (Namazu and Fugu Max 2.0) are placeholders. Confirm their names, availability, capabilities and terms before publishing.
-- The example news items are marked `"example": true`. Replace or delete them.
-- Review the privacy notes against each company's current policy. They are a summary, not legal advice.
+This version was prepared without live browsing, so please check the following:
 
-## How the advisor decides
+1. **Each link in `sources`.** They point to the official pages I expect to exist, but some paths may have moved. Open each one and fix any that fail.
+2. **Each tool's name, plan and price.** Model names change often. Entries marked `"verified": false` need checking.
+3. **Each `last_checked` date.** Update it to the date you verify the tool.
+4. **Privacy summaries.** Compare each one against the current policy. The summaries are plain-language guides, not legal advice.
+5. **Sakana AI entries** (Namazu and Fugu Max 2.0) are placeholders. Confirm names, availability and terms, or remove them.
+6. **News.** Replace the example items with real, dated stories.
 
-1. It reads the description and matches keywords to nine task types (writing, code, research, documents, images, data, learning, ideas, everyday advice).
-2. It adds weight for the extra answers: "needs latest information", uploaded files.
-3. It filters tools by the budget chosen.
-4. For confidential material, it keeps only tools with privacy level 4 or higher.
-5. It scores each tool against the detected task types and picks the best match, the cheapest tool that is nearly as good, and two alternatives.
-6. It shows a stronger version of the visitor's prompt, built from the matching template.
+## How the Deep Pick reasons
 
-Everything runs in the visitor's browser. Their text is never sent anywhere, and the site uses no cookies or tracking.
+1. It reads the description and matches it against thirteen task types: writing, code, research, documents, spreadsheets, pictures, video, audio, design, data, learning, ideas and advice.
+2. It adds weight for the extra choices: needs latest information, uploaded files.
+3. It filters tools by budget, and for confidential information keeps only tools with strong privacy controls.
+4. It scores each remaining tool for each task type and averages the result.
+5. It ranks them: best match first, second best next, plus the cheapest tool that is nearly as strong.
+6. It explains each choice with the specific parts where that tool is stronger or weaker, and builds a prompt in the right structure for that tool.
 
-## Roadmap (see CONCEPT.md)
+Everything runs in the visitor's browser. The site uses no cookies, no analytics and no accounts.
 
-- Phase 2: a real AI router, so the visitor's request is understood in full sentences, not only by keywords.
-- Phase 3: a scheduled GitHub Action that reads AI company blogs and proposes news items for you to approve.
+## Roadmap
+
+- **Phase 2:** a real AI router that understands full sentences. It needs a small serverless function to keep an API key private, as a key cannot sit in public GitHub Pages code.
+- **Phase 3:** a scheduled GitHub Action that reads AI company blogs and proposes news and price updates for you to approve.

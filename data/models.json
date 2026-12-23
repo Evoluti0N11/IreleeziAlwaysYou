@@ -1,8 +1,9 @@
 {
   "meta": {
     "site": "Compass & Ink",
-    "updated": "2026-12-23",
-    "how_to_edit": "Everything on the site comes from this file. Change text, scores, prices and news here. Set verified to true once you have checked a tool's name, price and privacy terms. Prices and model names change often: check the official site before publishing."
+    "site_checked": "2026-12-23",
+    "how_to_edit": "All content comes from this file. Change text, scores, prices, privacy details and sources here. Set verified to true after you have checked a tool against its official site. Links and dates were prepared without live browsing: confirm each one before launch.",
+    "disclaimer": "Compass & Ink summarises public information to help you choose. It is not legal advice. Policies change often: always read the official terms before you upload sensitive material."
   },
 
   "tiers": {
@@ -13,7 +14,7 @@
   },
 
   "privacy_levels": {
-    "0": "Unknown, no verified information yet",
+    "0": "Unknown: not verified yet",
     "1": "High concern",
     "2": "Be careful",
     "3": "Standard protections",
@@ -21,370 +22,494 @@
     "5": "Strongest controls"
   },
 
+  "groups": [
+    { "id": "all", "label": "All tools" },
+    { "id": "chat", "label": "Chat assistants" },
+    { "id": "research", "label": "Research" },
+    { "id": "documents", "label": "Documents & PDF" },
+    { "id": "images", "label": "Pictures" },
+    { "id": "video", "label": "Video" },
+    { "id": "audio", "label": "Music & voice" },
+    { "id": "design", "label": "Slides & design" }
+  ],
+
+  "sources": {
+    "anthropic-privacy": { "title": "Anthropic Privacy Center", "url": "https://www.anthropic.com/legal/privacy" },
+    "anthropic-consumer": { "title": "Anthropic Consumer Terms", "url": "https://www.anthropic.com/legal/consumer-terms" },
+    "openai-privacy": { "title": "OpenAI Privacy Policy", "url": "https://openai.com/policies/privacy-policy/" },
+    "openai-controls": { "title": "OpenAI Data Controls FAQ", "url": "https://help.openai.com/en/articles/7730893-data-controls-faq" },
+    "google-privacy": { "title": "Google Privacy Policy", "url": "https://policies.google.com/privacy" },
+    "gemini-help": { "title": "Gemini Apps help centre", "url": "https://support.google.com/gemini" },
+    "workspace-terms": { "title": "Google Workspace terms", "url": "https://workspace.google.com/terms/" },
+    "notebooklm-help": { "title": "NotebookLM help centre", "url": "https://support.google.com/notebooklm" },
+    "perplexity-privacy": { "title": "Perplexity Privacy Policy", "url": "https://www.perplexity.ai/hub/legal/privacy-policy" },
+    "mistral-terms": { "title": "Mistral AI terms and privacy", "url": "https://mistral.ai/terms" },
+    "deepseek-privacy": { "title": "DeepSeek Privacy Policy", "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" },
+    "microsoft-privacy": { "title": "Microsoft Privacy Statement", "url": "https://www.microsoft.com/en-us/privacy/privacystatement" },
+    "canva-privacy": { "title": "Canva Privacy Policy", "url": "https://www.canva.com/policies/privacy-policy/" },
+    "gamma-terms": { "title": "Gamma terms", "url": "https://gamma.app/terms" },
+    "adobe-privacy": { "title": "Adobe Privacy Policy", "url": "https://www.adobe.com/privacy/policy.html" },
+    "midjourney-terms": { "title": "Midjourney Terms of Service", "url": "https://www.midjourney.com/terms" },
+    "runway-privacy": { "title": "Runway Privacy Policy", "url": "https://runwayml.com/privacy" },
+    "suno-privacy": { "title": "Suno Privacy Policy", "url": "https://suno.com/privacy" },
+    "elevenlabs-privacy": { "title": "ElevenLabs Privacy Policy", "url": "https://elevenlabs.io/privacy-policy" },
+    "sakana": { "title": "Sakana AI (official site, confirm policy page)", "url": "https://sakana.ai" }
+  },
+
   "categories": [
-    {
-      "id": "writing",
-      "label": "writing and emails",
-      "short": "Writing",
-      "keywords": ["writ", "email", "letter", "article", "blog", "essay", "story", "rewrite", "translat", "message", "post", "speech", "proofread", "grammar", "tone"],
+    { "id": "writing", "label": "writing and emails", "short": "Writing",
+      "keywords": ["writ", "email", "letter", "article", "blog", "essay", "story", "rewrite", "translat", "message", "post", "speech", "proofread", "grammar", "tone", "caption"],
       "template": "Act as an experienced writer.\nTask: {task}\n\nAudience: [who will read this, and what they already know]\nTone: [friendly / formal / persuasive]\nLength: [for example 150 words]\nMust include: [key facts or points]\n\nIf something important is missing, ask me up to 3 questions first. Then write two versions and tell me which one is stronger and why.",
-      "why": "Good writing depends on who reads it and how it should feel. Telling the AI the audience, tone and length removes the guessing. A bare request gets a generic answer; a short brief gets text you can actually send."
-    },
-    {
-      "id": "code",
-      "label": "code and technical work",
-      "short": "Code",
+      "why": "Good writing depends on who reads it and how it should feel. Telling the AI the audience, tone and length removes the guessing. A bare request gets a generic answer; a short brief gets text you can send." },
+    { "id": "code", "label": "code and technical work", "short": "Code",
       "keywords": ["code", "program", "python", "javascript", "bug", "script", "app", "website", "api", "function", "debug", "html", "sql", "error", "software", "github"],
       "template": "You are a senior software engineer.\nTask: {task}\n\nLanguage and tools: [for example Python 3.12, no extra libraries]\nWhat I have now: [paste the code or the exact error message]\nWhat I expect to happen: [expected result]\n\nExplain the cause in simple words, give the corrected code in one block, then list what I should test.",
-      "why": "Code needs the exact error text, the language and what you expected. Without those, the AI has to guess, and guesses in code look right but break later."
-    },
-    {
-      "id": "research",
-      "label": "research with sources",
-      "short": "Research",
+      "why": "Code needs the exact error text, the language and what you expected. Without them the AI has to guess, and guessed code often looks right but breaks later." },
+    { "id": "research", "label": "research with sources", "short": "Research",
       "keywords": ["research", "find", "source", "news", "latest", "current", "compare", "study", "paper", "fact", "today", "recent", "price", "who is", "what happened", "statistic"],
-      "template": "Research task: {task}\n\nTime range: [for example the last 30 days]\nRegion or country: [if it matters]\nFor each finding give the source link and its date. Mark anything you are not sure about. Keep facts and opinions in separate lists.",
-      "why": "Research is only useful if you can check it. Asking for sources, dates and a time range makes the answer checkable, and separating facts from opinions protects you from confident-sounding mistakes."
-    },
-    {
-      "id": "documents",
-      "label": "documents, PDFs and spreadsheets",
-      "short": "Documents",
-      "keywords": ["pdf", "document", "spreadsheet", "excel", "word", "csv", "report", "contract", "summar", "table", "slide", "presentation", "form", "template", "page"],
-      "template": "Task: {task}\n\nThe document is: [type: contract, report, PDF, spreadsheet]\nThese points must stay exactly as they are: [list]\nOutput format: [table / short summary / text ready for Word / slides]\n\nDo not invent numbers or names. If something is missing or unclear, tell me instead of guessing.",
-      "why": "Documents are where invented details do the most damage. Naming the exact points that must stay, and telling the AI to flag gaps instead of filling them, keeps the result faithful to your source."
-    },
-    {
-      "id": "images",
-      "label": "images and visuals",
-      "short": "Images",
-      "keywords": ["image", "picture", "photo", "logo", "design", "draw", "illustrat", "poster", "graphic", "icon", "banner", "visual", "video"],
-      "template": "Create an image for: {task}\n\nStyle: [for example flat illustration, photo-realistic, hand-drawn]\nColours: [for example navy and cream]\nMust include: [text, objects, mood]\nMust avoid: [for example logos, people, small text]\nFormat: [square, 1080 px, poster]",
-      "why": "Image tools read your description literally. Style, colours and what to avoid matter more than adjectives like 'beautiful'. Small text inside images is still often wrong, so check it."
-    },
-    {
-      "id": "analysis",
-      "label": "data and numbers",
-      "short": "Analysis",
+      "template": "Research task: {task}\n\nTime range: [for example the last 30 days]\nRegion or country: [if it matters]\nFor each finding give the source link and its date. Mark anything you are unsure about. Keep facts and opinions in separate lists.",
+      "why": "Research is only useful if you can check it. Asking for sources, dates and a time range makes the answer checkable." },
+    { "id": "documents", "label": "PDFs, reports and documents", "short": "Documents",
+      "keywords": ["pdf", "document", "word", "report", "contract", "summar", "essay", "form", "template", "page", "briefing", "manual", "book", "paper"],
+      "template": "Task: {task}\n\nThe document is: [type: contract, report, PDF, manual]\nThese points must stay exactly as they are: [list]\nOutput format: [short summary / table / sections for a PDF]\n\nDo not invent numbers, names or quotes. If something is missing or unclear, tell me instead of guessing.",
+      "why": "Documents are where invented details do the most damage. Name the points that must stay, and tell the AI to flag gaps instead of filling them." },
+    { "id": "spreadsheets", "label": "spreadsheets and tables", "short": "Sheets",
+      "keywords": ["excel", "spreadsheet", "csv", "table", "formula", "column", "row", "google sheets", "pivot"],
+      "template": "Help me with this spreadsheet: {task}\n\nColumns: [paste the headers and one example row]\nWhat I want: [the result, for example monthly total per region]\nSoftware: [Excel / Google Sheets]\n\nGive me the formula, explain each part, and show me how to test it on three rows first.",
+      "why": "Spreadsheet help works best when you paste real column names and one example row. Then the formula fits your sheet, not a generic one." },
+    { "id": "images", "label": "pictures and illustrations", "short": "Pictures",
+      "keywords": ["image", "picture", "photo", "illustrat", "draw", "render", "art", "icon", "logo", "wallpaper", "portrait", "painting"],
+      "template": "Create an image of: {task}\n\nStyle: [for example flat illustration, photo-realistic, watercolour]\nColours: [for example navy and cream]\nMust include: [objects, mood, setting]\nMust avoid: [for example logos, extra people, small text]\nFormat: [square, 1080 px, poster]",
+      "why": "Picture tools read your words literally. Style, colours, setting and what to avoid matter more than adjectives like 'beautiful'. Text inside images is often wrong, so check it." },
+    { "id": "video", "label": "videos and clips", "short": "Video",
+      "keywords": ["video", "clip", "footage", "reel", "movie", "animation", "trailer", "shorts", "tiktok", "edit video", "subtitles"],
+      "template": "Create or edit a video: {task}\n\nLength: [for example 10 seconds]\nStyle: [for example cinematic, bright and simple]\nCamera: [for example slow push-in, static wide shot]\nMust stay the same between shots: [for example product colour, clothing]\nMust avoid: [for example text on screen, fast cuts]",
+      "why": "Video tools respond to shots, not adjectives. Describe the camera, the length, the mood and what must not change between shots." },
+    { "id": "audio", "label": "music and voice", "short": "Audio",
+      "keywords": ["music", "song", "audio", "podcast", "voice", "voiceover", "narration", "sound", "jingle", "beat", "speech"],
+      "template": "Create audio: {task}\n\nType: [for example background music, voiceover, podcast intro]\nLength: [for example 30 seconds]\nMood and pace: [for example calm, upbeat, medium tempo]\nExact words to say (if any): [paste them]\nMust avoid: [for example vocals, sudden loud parts]",
+      "why": "Audio depends on tone, pace and length. Give the exact words, the mood and the duration, and check how names and unusual words are pronounced." },
+    { "id": "design", "label": "slides, posters and layouts", "short": "Design",
+      "keywords": ["design", "slide", "deck", "presentation", "poster", "flyer", "brochure", "layout", "canva", "infographic", "brand", "logo", "banner", "menu"],
+      "template": "Design this: {task}\n\nFormat: [slide deck / poster / flyer / social post] and size\nAudience: [who it is for]\nBrand: [colours, font, logo rules]\nExact text to use: [paste it]\n\nStart with a structure outline for my approval, then design it.",
+      "why": "A design brief needs audience, purpose, brand and the exact text. Asking for a structure first lets you fix the story before the visuals." },
+    { "id": "analysis", "label": "data and numbers", "short": "Analysis",
       "keywords": ["data", "analy", "chart", "statistic", "forecast", "number", "budget", "finance", "sales", "trend", "percent", "revenue", "calculat", "cost"],
-      "template": "Analyse this: {task}\n\nData: [paste the table or describe its columns]\nQuestion I want answered: [one specific question]\n\nShow your steps. Give the answer first, then the reasoning, then any caveats about the data quality. Show the calculations so I can check them.",
-      "why": "For numbers, the AI should show its working. A single clear question and the real data let you verify the answer in a minute, which matters before you make a decision based on it."
-    },
-    {
-      "id": "learning",
-      "label": "learning and explaining",
-      "short": "Learning",
-      "keywords": ["learn", "explain", "understand", "teach", "homework", "concept", "kid", "child", "simple", "beginner", "meaning", "what is", "how does"],
+      "template": "Analyse this: {task}\n\nData: [paste the table or describe its columns]\nQuestion I want answered: [one specific question]\n\nShow your steps. Give the answer first, then the reasoning, then caveats about the data quality. Show the calculations so I can check them.",
+      "why": "For numbers the AI should show its working. One specific question and real data let you verify the answer quickly, before you decide anything." },
+    { "id": "learning", "label": "learning and explaining", "short": "Learning",
+      "keywords": ["learn", "explain", "understand", "teach", "homework", "concept", "kid", "child", "simple", "beginner", "meaning", "what is", "how does", "study"],
       "template": "Explain this to me: {task}\n\nMy level: [beginner / some knowledge / expert]\nUse one everyday comparison. Then give one short example. Finish with three questions I can answer to check that I understood.",
-      "why": "Telling the AI your level and asking for a comparison turns a textbook answer into one you can use. The check questions show whether the explanation actually landed."
-    },
-    {
-      "id": "brainstorm",
-      "label": "ideas and planning",
-      "short": "Ideas",
-      "keywords": ["idea", "brainstorm", "name for", "plan", "strategy", "creative", "campaign", "slogan", "options", "project", "goal"],
+      "why": "Stating your level and asking for a comparison turns a textbook answer into one you can use. The check questions show whether it worked." },
+    { "id": "ideas", "label": "ideas and planning", "short": "Ideas",
+      "keywords": ["idea", "brainstorm", "name for", "plan", "strategy", "creative", "campaign", "slogan", "options", "project", "goal", "concept"],
       "template": "Help me brainstorm: {task}\n\nGoal: [what success looks like]\nLimits: [budget, time, rules]\n\nGive 10 ideas grouped into safe, bold and unusual. For the top 3, explain the trade-offs and what would make each one fail.",
-      "why": "Ideas get better when you give limits. Asking for groups (safe, bold, unusual) and failure points gives you a shortlist you can really use, not a random list."
-    },
-    {
-      "id": "conversation",
-      "label": "advice and everyday questions",
-      "short": "Advice",
-      "keywords": ["advice", "decide", "help me", "life", "recipe", "travel", "feel", "relationship", "question", "chat", "should i", "career", "cv", "resume"],
+      "why": "Ideas get better with limits. Groups (safe, bold, unusual) and failure points give you a shortlist you can use." },
+    { "id": "advice", "label": "advice and everyday questions", "short": "Advice",
+      "keywords": ["advice", "decide", "help me", "life", "recipe", "travel", "feel", "relationship", "question", "chat", "should i", "career", "cv", "resume", "cover letter"],
       "template": "I need help with: {task}\n\nMy situation: [short context]\nWhat I have already tried: [if anything]\n\nGive me 2 or 3 options with pros and cons. Then tell me what you would choose in my place, and why.",
-      "why": "Advice is only as good as the situation you describe. Including what you tried stops the AI from suggesting things you have already ruled out, and asking for options keeps the decision in your hands."
-    }
+      "why": "Advice is only as good as the situation you describe. Saying what you tried stops the AI suggesting things you already ruled out." }
+  ],
+
+  "quick_tasks": [
+    { "id": "pdf", "icon": "📄", "label": "Write a PDF or report", "category": "documents" },
+    { "id": "picture", "icon": "🖼️", "label": "Create a picture", "category": "images" },
+    { "id": "video", "icon": "🎬", "label": "Edit or make a video", "category": "video" },
+    { "id": "music", "icon": "🎵", "label": "Make music or a voiceover", "category": "audio" },
+    { "id": "slides", "icon": "🧩", "label": "Design slides or a poster", "category": "design" },
+    { "id": "email", "icon": "✉️", "label": "Write an email or post", "category": "writing" },
+    { "id": "code", "icon": "💻", "label": "Build code or fix a bug", "category": "code" },
+    { "id": "research", "icon": "🔎", "label": "Research with sources", "category": "research" },
+    { "id": "sheet", "icon": "📊", "label": "Work with a spreadsheet", "category": "spreadsheets" },
+    { "id": "learn", "icon": "🎓", "label": "Learn or understand something", "category": "learning" },
+    { "id": "ideas", "icon": "💡", "label": "Brainstorm ideas", "category": "ideas" },
+    { "id": "advice", "icon": "🧭", "label": "Get advice or decide", "category": "advice" }
   ],
 
   "models": [
     {
-      "id": "claude-sonnet",
-      "name": "Claude Sonnet 5.6",
-      "provider": "Anthropic",
-      "tier": "mid",
-      "verified": true,
+      "id": "claude-sonnet", "name": "Claude Sonnet 5.6", "provider": "Anthropic", "group": "chat", "tier": "mid", "verified": true,
+      "last_checked": "2026-12-23", "latest_known": "Part of the Claude 5.6 generation (with Opus 5.6). Check anthropic.com for release notes.",
       "best_for": "Everyday serious work: writing, coding, documents and careful reasoning, with a good balance of quality and cost.",
-      "why_pick": "It is the all-rounder. It follows detailed instructions closely, writes clean text and code, and handles long documents well. Choose it when quality matters but you do not need the most expensive model for every task.",
+      "why_pick": "The all-rounder. It follows detailed instructions closely, writes clean text and code, and handles long documents well.",
       "strengths": ["Follows detailed instructions closely", "Strong writing and clean code", "Handles long documents well"],
-      "watch_out": ["Usage limits apply on lower plans", "Not built for image generation"],
-      "privacy": { "level": 4, "notes": "Consumer chats may be used to improve models depending on your settings, so check the training option in your account. Business plans and the API do not train on your data by default. Check current terms." },
-      "price_note": "Free access with limits; paid plans for more usage. Check claude.com for current prices.",
+      "watch_out": ["Usage limits on lower plans", "Does not create pictures or video"],
+      "privacy": { "level": 4, "training": "Consumer chats may be used to improve models, depending on your settings. Business plans and the API do not train on your data by default.", "location": "Processed on Anthropic's cloud infrastructure; check the privacy centre for regions.", "retention": "Depends on plan and settings; see the privacy centre.", "ok_for": ["public", "personal", "confidential"], "notes": "Good controls. For work data, use a business plan and confirm the training setting.", "sources": ["anthropic-privacy", "anthropic-consumer"] },
+      "prompt_tip": "Claude responds well to clear sections. Use labels like Context, Task and Format, and say what a good answer looks like.",
+      "price_note": "Free access with limits; paid plans for more usage. Check current prices on the official site.",
       "url": "https://claude.com",
-      "scores": { "writing": 5, "code": 5, "research": 4, "documents": 5, "images": 1, "analysis": 4, "learning": 4, "brainstorm": 4, "conversation": 4 }
+      "scores": { "writing": 5, "code": 5, "research": 4, "documents": 5, "spreadsheets": 4, "analysis": 4, "learning": 4, "ideas": 4, "advice": 4 }
     },
     {
-      "id": "claude-opus",
-      "name": "Claude Opus 5.6",
-      "provider": "Anthropic",
-      "tier": "high",
-      "verified": true,
+      "id": "claude-opus", "name": "Claude Opus 5.6", "provider": "Anthropic", "group": "chat", "tier": "high", "verified": true,
+      "last_checked": "2026-12-23", "latest_known": "Top model of the Claude 5.6 generation. Confirm the latest release on anthropic.com.",
       "best_for": "Hard problems: complex code, long analysis, difficult writing and multi-step reasoning where a mistake is expensive.",
-      "why_pick": "Pay for the top model when the job is hard and getting it right matters more than cost. For simple emails or quick facts, it is more power than you need.",
-      "strengths": ["Best for complex, multi-step reasoning", "Careful with long code and analysis", "Strong at difficult writing"],
-      "watch_out": ["Costs more per task", "Slower than the smaller models"],
-      "privacy": { "level": 4, "notes": "Same privacy controls as the other Claude models. Check the training setting on consumer plans. Business and API use is not used for training by default." },
-      "price_note": "Usually the most expensive option; use it for the hard tasks only.",
+      "why_pick": "Pay for the top model when the job is hard and accuracy matters more than cost. For simple emails it is more power than you need.",
+      "strengths": ["Best for multi-step reasoning", "Careful with long code and analysis", "Strong at difficult writing"],
+      "watch_out": ["Costs more per task", "Slower than smaller models"],
+      "privacy": { "level": 4, "training": "Same controls as the Claude family: check the training setting on consumer plans.", "location": "Anthropic's cloud infrastructure; see the privacy centre.", "retention": "See the privacy centre for retention periods.", "ok_for": ["public", "personal", "confidential"], "notes": "Same privacy profile as Sonnet.", "sources": ["anthropic-privacy", "anthropic-consumer"] },
+      "prompt_tip": "Give it the hard part explicitly: state the goal, the constraints, and ask it to check its own answer before finishing.",
+      "price_note": "Usually the most expensive option. Reserve it for hard tasks.",
       "url": "https://claude.com",
-      "scores": { "writing": 5, "code": 5, "research": 4, "documents": 5, "images": 1, "analysis": 5, "learning": 4, "brainstorm": 4, "conversation": 4 }
+      "scores": { "writing": 5, "code": 5, "research": 4, "documents": 5, "spreadsheets": 4, "analysis": 5, "learning": 4, "ideas": 4, "advice": 4 }
     },
     {
-      "id": "claude-haiku",
-      "name": "Claude Haiku 5.5",
-      "provider": "Anthropic",
-      "tier": "free",
-      "verified": true,
-      "best_for": "Quick, simple, high-volume jobs: short replies, sorting, tagging, quick rewrites and fast answers.",
-      "why_pick": "It is the fastest and cheapest Claude. Use it for lots of small tasks, like sorting 200 short messages, where speed and cost matter more than depth.",
-      "strengths": ["Very fast", "Low cost per task", "Good for repetitive jobs"],
-      "watch_out": ["Less depth on hard problems", "Check its output more carefully on complex work"],
-      "privacy": { "level": 4, "notes": "Same privacy controls as the Claude family. Review the training setting on consumer plans." },
-      "price_note": "Often available on free plans with limits. Check current usage limits.",
+      "id": "claude-haiku", "name": "Claude Haiku 5.5", "provider": "Anthropic", "group": "chat", "tier": "free", "verified": true,
+      "last_checked": "2026-12-23", "latest_known": "Fast, small model in the Claude 5.5 line. Confirm details on anthropic.com.",
+      "best_for": "Quick, simple, high-volume jobs: short replies, sorting, tagging, quick rewrites.",
+      "why_pick": "The fastest and cheapest Claude. Use it for many small tasks where speed and cost matter more than depth.",
+      "strengths": ["Very fast", "Low cost per task", "Good for repetitive work"],
+      "watch_out": ["Less depth on hard problems", "Check complex output carefully"],
+      "privacy": { "level": 4, "training": "Same controls as the Claude family.", "location": "Anthropic's cloud infrastructure.", "retention": "See the privacy centre.", "ok_for": ["public", "personal", "confidential"], "notes": "Same privacy profile as Sonnet.", "sources": ["anthropic-privacy", "anthropic-consumer"] },
+      "prompt_tip": "Keep requests short and specific, and give one example of the output you want.",
+      "price_note": "Often available on free plans with limits.",
       "url": "https://claude.com",
-      "scores": { "writing": 3, "code": 3, "research": 3, "documents": 3, "images": 1, "analysis": 2, "learning": 3, "brainstorm": 3, "conversation": 4 }
+      "scores": { "writing": 3, "code": 3, "research": 3, "documents": 3, "spreadsheets": 3, "analysis": 2, "learning": 3, "ideas": 3, "advice": 4 }
     },
     {
-      "id": "chatgpt-flagship",
-      "name": "ChatGPT (top model)",
-      "provider": "OpenAI",
-      "tier": "mid",
-      "verified": false,
-      "best_for": "The most all-round option, with strong image creation, brainstorming and a very wide feature set.",
-      "why_pick": "If you want one tool for many different things, including making images, ideas and general help, ChatGPT is the broadest choice. Check the current model name in the app, as it changes.",
-      "strengths": ["Strong image creation", "Broad set of features", "Very good for brainstorming and everyday help"],
-      "watch_out": ["Model names change often", "Default training setting needs checking on consumer plans"],
-      "privacy": { "level": 3, "notes": "Consumer conversations may be used for training unless you turn that off in settings. Team, business and API plans do not train on your data by default. Check the current policy." },
-      "price_note": "Free tier with limits; paid plans for the top model. Verify current prices on openai.com.",
+      "id": "chatgpt-flagship", "name": "ChatGPT (top model)", "provider": "OpenAI", "group": "chat", "tier": "mid", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Model names change often. Confirm the current top model in the app.",
+      "best_for": "The broadest all-round tool: strong pictures, brainstorming, voice and a very wide feature set.",
+      "why_pick": "If you want one tool for many different things, including pictures, ideas and general help, ChatGPT is the broadest choice.",
+      "strengths": ["Strong picture creation", "Broad feature set", "Very good for ideas"],
+      "watch_out": ["Model names change often", "Training setting must be checked on consumer plans"],
+      "privacy": { "level": 3, "training": "Consumer conversations may be used for training unless you turn it off. Team, business and API plans do not train on your data by default.", "location": "OpenAI's cloud; see the data controls FAQ.", "retention": "Deleted chats are removed on a schedule described in the data controls FAQ.", "ok_for": ["public", "personal"], "notes": "Turn off 'improve the model for everyone' in settings. Use a business plan for work data.", "sources": ["openai-privacy", "openai-controls"] },
+      "prompt_tip": "Ask it to take a role and to ask clarifying questions first when the task is big.",
+      "price_note": "Free tier with limits; paid plans for the top model. Verify on openai.com.",
       "url": "https://chatgpt.com",
-      "scores": { "writing": 4, "code": 4, "research": 4, "documents": 4, "images": 5, "analysis": 4, "learning": 4, "brainstorm": 5, "conversation": 5 }
+      "scores": { "writing": 4, "code": 4, "research": 4, "documents": 4, "spreadsheets": 4, "images": 5, "video": 3, "audio": 3, "design": 4, "analysis": 4, "learning": 4, "ideas": 5, "advice": 5 }
     },
     {
-      "id": "chatgpt-free",
-      "name": "ChatGPT free plan",
-      "provider": "OpenAI",
-      "tier": "free",
-      "verified": false,
-      "best_for": "Light everyday use, quick explanations, ideas and simple images without paying anything.",
-      "why_pick": "If you use AI a few times a week for simple things, the free plan is enough. Expect limits on heavy use and on the best models.",
+      "id": "chatgpt-free", "name": "ChatGPT free plan", "provider": "OpenAI", "group": "chat", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Free tier of ChatGPT. Limits change; confirm on openai.com.",
+      "best_for": "Light everyday use, quick explanations, ideas and simple pictures at no cost.",
+      "why_pick": "If you use AI a few times a week for simple things, the free plan is enough.",
       "strengths": ["Free to start", "Good for explanations and ideas", "Easy to use"],
       "watch_out": ["Usage limits", "Weaker on long documents and complex code"],
-      "privacy": { "level": 3, "notes": "Same as the paid consumer plans: training on chats can be switched off in settings. Check the current policy." },
+      "privacy": { "level": 3, "training": "Same as paid consumer plans: training can be switched off in settings.", "location": "OpenAI's cloud.", "retention": "See the data controls FAQ.", "ok_for": ["public", "personal"], "notes": "Not recommended for client or health data.", "sources": ["openai-privacy", "openai-controls"] },
+      "prompt_tip": "Ask for short answers first, then ask for detail on the part you need.",
       "price_note": "Free with limits.",
       "url": "https://chatgpt.com",
-      "scores": { "writing": 3, "code": 3, "research": 3, "documents": 2, "images": 3, "analysis": 2, "learning": 4, "brainstorm": 4, "conversation": 4 }
+      "scores": { "writing": 3, "code": 3, "research": 3, "documents": 2, "images": 3, "learning": 4, "ideas": 4, "advice": 4 }
     },
     {
-      "id": "gemini-pro",
-      "name": "Gemini Pro",
-      "provider": "Google",
-      "tier": "mid",
-      "verified": false,
-      "best_for": "Work inside Google: Drive, Docs, Sheets, Gmail, plus strong search-based research.",
-      "why_pick": "If your files already live in Google Drive or Gmail, Gemini reads them in place, so you do not copy and paste. It is also strong for research that needs current web information.",
-      "strengths": ["Works with Google Workspace", "Strong current web search", "Good with long documents"],
-      "watch_out": ["Privacy depends on which account you use: personal, Workspace or API", "Names and plan details change often"],
-      "privacy": { "level": 3, "notes": "Depends on the account. Personal Google accounts have activity settings you should review. Workspace business accounts usually say your data is not used for training. Check the current terms for your account type." },
+      "id": "gemini-pro", "name": "Gemini Pro", "provider": "Google", "group": "chat", "tier": "mid", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Google's top Gemini tier. Confirm current model names on Google's site.",
+      "best_for": "Work inside Google: Drive, Docs, Sheets, Gmail, plus strong web-based research.",
+      "why_pick": "If your files already live in Google Drive or Gmail, Gemini reads them in place. Strong for research needing current web information.",
+      "strengths": ["Works with Google Workspace", "Strong web research", "Good with long documents and spreadsheets"],
+      "watch_out": ["Privacy depends on the account type", "Plan names change often"],
+      "privacy": { "level": 3, "training": "Depends on the account: personal accounts have activity settings; Workspace business accounts have contractual protections.", "location": "Google's global infrastructure.", "retention": "Set by activity controls; see Google's privacy policy.", "ok_for": ["public", "personal"], "notes": "Use a Workspace business account for company data, and check its terms.", "sources": ["google-privacy", "gemini-help", "workspace-terms"] },
+      "prompt_tip": "Name the file you mean (for example 'the Q3 sheet in my Drive') and say which part to focus on.",
       "price_note": "Free tier available; paid plan for higher limits. Verify on Google's site.",
       "url": "https://gemini.google.com",
-      "scores": { "writing": 4, "code": 4, "research": 5, "documents": 5, "images": 4, "analysis": 4, "learning": 4, "brainstorm": 4, "conversation": 4 }
+      "scores": { "writing": 4, "code": 4, "research": 5, "documents": 5, "spreadsheets": 5, "images": 4, "video": 4, "design": 3, "analysis": 4, "learning": 4, "ideas": 4, "advice": 4 }
     },
     {
-      "id": "gemini-flash",
-      "name": "Gemini Flash",
-      "provider": "Google",
-      "tier": "free",
-      "verified": false,
-      "best_for": "Quick, cheap answers and fast research on the go.",
-      "why_pick": "A lighter, faster Gemini. Good when you want quick answers and do not need the top model.",
-      "strengths": ["Fast", "Free to use on many plans", "Good quick research"],
-      "watch_out": ["Less depth on complex tasks"],
-      "privacy": { "level": 3, "notes": "Same account-based privacy as the other Gemini options. Review your activity settings." },
+      "id": "gemini-flash", "name": "Gemini Flash", "provider": "Google", "group": "chat", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Fast Gemini model. Confirm the current version on Google's site.",
+      "best_for": "Quick answers and fast web research at no cost.",
+      "why_pick": "A lighter, faster Gemini for quick answers when you do not need the top model.",
+      "strengths": ["Fast", "Free on many plans", "Good quick research"],
+      "watch_out": ["Less depth on complex work"],
+      "privacy": { "level": 3, "training": "Same account-based controls as other Gemini options.", "location": "Google's infrastructure.", "retention": "See Google's privacy policy.", "ok_for": ["public", "personal"], "notes": "Review your activity settings.", "sources": ["google-privacy", "gemini-help"] },
+      "prompt_tip": "Ask for the answer first, then the reasons, in that order.",
       "price_note": "Free on many plans; check limits.",
       "url": "https://gemini.google.com",
-      "scores": { "writing": 3, "code": 3, "research": 4, "documents": 3, "images": 3, "analysis": 3, "learning": 4, "brainstorm": 3, "conversation": 4 }
+      "scores": { "writing": 3, "code": 3, "research": 4, "documents": 3, "learning": 4, "ideas": 3, "advice": 4 }
     },
     {
-      "id": "perplexity",
-      "name": "Perplexity",
-      "provider": "Perplexity AI",
-      "tier": "free",
-      "verified": false,
+      "id": "notebooklm", "name": "NotebookLM", "provider": "Google", "group": "research", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Document-grounded research tool from Google. Confirm features on the help centre.",
+      "best_for": "Studying and answering questions from your own documents, PDFs and notes, with citations to the sources.",
+      "why_pick": "Upload your PDFs and it answers only from them, with references. Excellent for reading long reports and learning from them.",
+      "strengths": ["Answers from your own sources", "Shows where each claim comes from", "Good for long PDFs"],
+      "watch_out": ["Limited to the sources you upload", "Not for image or video work"],
+      "privacy": { "level": 3, "training": "Google's policies apply; check whether your uploads are used to improve services in the current terms.", "location": "Google's infrastructure.", "retention": "Set by your account and Google's policies.", "ok_for": ["public", "personal"], "notes": "Upload only documents you are allowed to share with a cloud service.", "sources": ["notebooklm-help", "google-privacy"] },
+      "prompt_tip": "Ask questions that point to a section: 'According to chapter 3, what are the three main risks?'",
+      "price_note": "Free to start; check current limits.",
+      "url": "https://notebooklm.google.com",
+      "scores": { "writing": 3, "research": 5, "documents": 5, "analysis": 3, "audio": 4, "learning": 5 }
+    },
+    {
+      "id": "perplexity", "name": "Perplexity", "provider": "Perplexity AI", "group": "research", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Search-based answer engine. Confirm current plans on perplexity.ai.",
       "best_for": "Research with clickable sources: news, comparisons and fact-finding.",
-      "why_pick": "It is built around searching the web and showing where each claim comes from. Choose it when you need to check facts quickly, not when you need polished writing.",
-      "strengths": ["Shows sources for its claims", "Very good at current facts", "Quick fact-finding"],
-      "watch_out": ["Weaker at creative or long writing", "Always check the linked sources"],
-      "privacy": { "level": 3, "notes": "Your searches are sent to the service and to the AI providers it uses. Check the data settings and do not search for confidential details." },
-      "price_note": "Free tier; paid plans for deeper research. Verify on perplexity.ai.",
+      "why_pick": "Built around searching the web and showing where each claim comes from. Choose it when you need to check facts quickly.",
+      "strengths": ["Shows sources", "Very good at current facts", "Quick fact-finding"],
+      "watch_out": ["Weaker at creative or long writing", "Always open the linked sources"],
+      "privacy": { "level": 3, "training": "Check the data settings in your account; the policy describes use of data for service improvement.", "location": "Cloud services and the AI providers it uses.", "retention": "See the privacy policy.", "ok_for": ["public"], "notes": "Searches are sent to the service and its partners. Never search for confidential details.", "sources": ["perplexity-privacy"] },
+      "prompt_tip": "Ask for sources with dates and say which country or time range matters.",
+      "price_note": "Free tier; paid plans for deeper research.",
       "url": "https://www.perplexity.ai",
-      "scores": { "writing": 2, "code": 2, "research": 5, "documents": 2, "images": 1, "analysis": 3, "learning": 4, "brainstorm": 2, "conversation": 3 }
+      "scores": { "writing": 2, "code": 2, "research": 5, "documents": 2, "analysis": 3, "learning": 4, "advice": 3 }
     },
     {
-      "id": "mistral",
-      "name": "Mistral Le Chat",
-      "provider": "Mistral AI",
-      "tier": "low",
-      "verified": false,
-      "best_for": "Good general work with a European company behind it, useful when you care where your data is handled.",
-      "why_pick": "A solid all-round assistant from a company based in France, so EU data rules apply to the company. A good choice for European organisations and privacy-minded users.",
+      "id": "copilot", "name": "Microsoft Copilot", "provider": "Microsoft", "group": "chat", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Microsoft's assistant in Windows, Edge and Microsoft 365. Confirm plans on Microsoft's site.",
+      "best_for": "Working inside Microsoft 365: Word, Excel, PowerPoint and Outlook.",
+      "why_pick": "If your files are in Word, Excel and Outlook, Copilot works where they already are. Good for office documents and spreadsheets.",
+      "strengths": ["Works inside Office apps", "Good for spreadsheets and documents", "Free basic access"],
+      "watch_out": ["Feature set depends on licence", "Check the enterprise data terms for work files"],
+      "privacy": { "level": 3, "training": "Business and enterprise Microsoft 365 Copilot has stronger contractual protections than free consumer use; check current terms.", "location": "Microsoft's cloud, with regional options for business.", "retention": "See the privacy statement.", "ok_for": ["public", "personal"], "notes": "For company files, use the work account and confirm your organisation's settings.", "sources": ["microsoft-privacy"] },
+      "prompt_tip": "Name the app and the file: 'In this Excel sheet, add a column that...'",
+      "price_note": "Basic access free; paid Microsoft 365 options add features.",
+      "url": "https://copilot.microsoft.com",
+      "scores": { "writing": 4, "code": 3, "research": 4, "documents": 4, "spreadsheets": 4, "learning": 3, "ideas": 3, "advice": 4 }
+    },
+    {
+      "id": "mistral", "name": "Mistral Le Chat", "provider": "Mistral AI", "group": "chat", "tier": "low", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "European chat assistant. Confirm model names and plans on mistral.ai.",
+      "best_for": "Good general work from a European company, useful if you care where your data is handled.",
+      "why_pick": "A solid all-round assistant from a company based in France, so EU data protection law applies to the company.",
       "strengths": ["European company", "Good writing and code", "Cost-effective"],
-      "watch_out": ["Smaller ecosystem than the big names", "Still check its settings and terms"],
-      "privacy": { "level": 4, "notes": "Headquartered in France, so EU data protection law applies to the company. Check the data retention and training settings in your account and the current terms." },
-      "price_note": "Free tier with limits; paid plans for more. Verify on mistral.ai.",
+      "watch_out": ["Smaller ecosystem", "Check the settings and terms"],
+      "privacy": { "level": 4, "training": "Check the training and retention settings in your account and the current terms.", "location": "Company based in France; EU data protection law applies to it.", "retention": "See the terms.", "ok_for": ["public", "personal", "confidential"], "notes": "Strong choice for European organisations; still check settings before uploading client data.", "sources": ["mistral-terms"] },
+      "prompt_tip": "State the language you want the answer in, since it often works well in several languages.",
+      "price_note": "Free tier with limits; paid plans for more.",
       "url": "https://chat.mistral.ai",
-      "scores": { "writing": 4, "code": 4, "research": 3, "documents": 3, "images": 2, "analysis": 3, "learning": 3, "brainstorm": 3, "conversation": 3 }
+      "scores": { "writing": 4, "code": 4, "research": 3, "documents": 3, "analysis": 3, "learning": 3, "ideas": 3, "advice": 3 }
     },
     {
-      "id": "deepseek",
-      "name": "DeepSeek",
-      "provider": "DeepSeek",
-      "tier": "free",
-      "verified": false,
-      "best_for": "Capable coding and reasoning on a low budget, for non-sensitive work only.",
-      "why_pick": "Often cheap or free and strong at code and reasoning. The privacy trade-off is serious, so use it for public or non-personal material only.",
+      "id": "deepseek", "name": "DeepSeek", "provider": "DeepSeek", "group": "chat", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Chat model from DeepSeek. Confirm current versions and policy on its site.",
+      "best_for": "Capable coding and reasoning on a tight budget, for non-sensitive work only.",
+      "why_pick": "Often free or cheap and strong at code and reasoning. The privacy trade-off is serious, so use it for public material only.",
       "strengths": ["Strong at code and reasoning", "Very low cost", "Good for public-information tasks"],
-      "watch_out": ["Its privacy policy says data is stored on servers in China", "Do not paste personal, client or confidential data"],
-      "privacy": { "level": 1, "notes": "Its published privacy policy states that data is stored on servers in the People's Republic of China. Use it only for public or non-sensitive work. Check the current policy before deciding." },
+      "watch_out": ["Its privacy policy states data is stored on servers in China", "Never paste personal, client or confidential data"],
+      "privacy": { "level": 1, "training": "Read the current policy: it describes how data is used for service improvement.", "location": "Its published policy states data is stored on servers in the People's Republic of China.", "retention": "See the privacy policy.", "ok_for": ["public"], "notes": "Use only for public or non-sensitive work.", "sources": ["deepseek-privacy"] },
+      "prompt_tip": "Ask for step-by-step reasoning on code, and test every result yourself.",
       "price_note": "Often free or very low cost. Verify current pricing.",
       "url": "https://chat.deepseek.com",
-      "scores": { "writing": 3, "code": 4, "research": 3, "documents": 3, "images": 1, "analysis": 4, "learning": 3, "brainstorm": 3, "conversation": 3 }
+      "scores": { "writing": 3, "code": 4, "research": 3, "documents": 3, "spreadsheets": 3, "analysis": 4, "learning": 3, "ideas": 3, "advice": 3 }
     },
     {
-      "id": "sakana-namazu",
-      "name": "Namazu (Sakana AI)",
-      "provider": "Sakana AI",
-      "tier": "free",
-      "verified": false,
-      "best_for": "Small, lightweight model suggested as a base for creating PDF and document output on a free budget.",
-      "why_pick": "A small model is cheap to run and can be a good base for simple document jobs. Confirm its name, availability and licence before relying on it, as this entry is a placeholder.",
-      "strengths": ["Small and light", "Suitable for simple document-making tasks", "Free-budget friendly"],
-      "watch_out": ["Placeholder: confirm details before publishing", "Small models are less reliable on complex tasks"],
-      "privacy": { "level": 0, "notes": "No verified privacy information yet. Do not use it for confidential material until you have read its terms." },
+      "id": "canva", "name": "Canva (with AI)", "provider": "Canva", "group": "design", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Design platform with built-in AI tools. Confirm current AI features on canva.com.",
+      "best_for": "Posters, flyers, social posts, presentations and PDFs you design and download yourself.",
+      "why_pick": "Best when you want a finished, editable design fast, with templates and brand kits. You stay in control of every element.",
+      "strengths": ["Templates and brand kits", "Easy for non-designers", "Exports to PDF, PNG, video"],
+      "watch_out": ["AI features may need a paid plan", "Check licences for images you use"],
+      "privacy": { "level": 3, "training": "Canva's policy describes whether content is used for AI; review the settings and the policy.", "location": "Canva's global cloud.", "retention": "See the privacy policy.", "ok_for": ["public", "personal"], "notes": "Do not upload confidential designs without checking the team settings.", "sources": ["canva-privacy"] },
+      "prompt_tip": "Describe the layout first (title at top, three columns, image left), then the exact text.",
+      "price_note": "Free plan; paid Pro and Teams plans unlock more features.",
+      "url": "https://www.canva.com",
+      "scores": { "writing": 3, "documents": 4, "images": 4, "video": 3, "design": 5, "ideas": 4 }
+    },
+    {
+      "id": "gamma", "name": "Gamma", "provider": "Gamma", "group": "design", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "AI presentation and document builder. Confirm plans and features on gamma.app.",
+      "best_for": "Turning an outline into a finished slide deck or web-style document quickly.",
+      "why_pick": "Paste an outline and get a styled deck fast. Good for first drafts you then polish.",
+      "strengths": ["Fast from outline to deck", "Clean default layouts", "Exports to PDF or PowerPoint"],
+      "watch_out": ["Less control over fine details", "Check the exported file before sharing"],
+      "privacy": { "level": 3, "training": "Review the terms for use of content; use a non-confidential draft first.", "location": "Cloud service.", "retention": "See the terms.", "ok_for": ["public", "personal"], "notes": "Avoid confidential decks until you have read the terms.", "sources": ["gamma-terms"] },
+      "prompt_tip": "Give the slide count, the audience and one sentence per slide.",
+      "price_note": "Free plan with limits; paid plans for more.",
+      "url": "https://gamma.app",
+      "scores": { "writing": 3, "documents": 4, "design": 4, "ideas": 3 }
+    },
+    {
+      "id": "adobe-firefly", "name": "Adobe Firefly", "provider": "Adobe", "group": "images", "tier": "mid", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Adobe's generative AI for images, video and design. Confirm model versions on adobe.com.",
+      "best_for": "Pictures and video for commercial work, with Adobe editing tools.",
+      "why_pick": "Good when you work in Photoshop, Premiere or Express and want generated images and clips that fit your workflow.",
+      "strengths": ["Works with Adobe apps", "Strong for commercial use", "Good editing tools"],
+      "watch_out": ["Credits limit heavy use", "Check licence terms for each output"],
+      "privacy": { "level": 4, "training": "Adobe publishes its own policy on training with Firefly content; check the current terms for your plan.", "location": "Adobe's cloud infrastructure.", "retention": "See Adobe's privacy policy.", "ok_for": ["public", "personal", "confidential"], "notes": "Strong corporate privacy record; still confirm the settings for team files.", "sources": ["adobe-privacy"] },
+      "prompt_tip": "Describe the lighting, camera angle and colour palette as well as the subject.",
+      "price_note": "Limited free credits; paid plans add credits and features.",
+      "url": "https://www.adobe.com/products/firefly.html",
+      "scores": { "images": 5, "video": 4, "design": 4, "audio": 2, "ideas": 3 }
+    },
+    {
+      "id": "midjourney", "name": "Midjourney", "provider": "Midjourney", "group": "images", "tier": "mid", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Leading artistic image generator. Confirm current versions and plan rules on midjourney.com.",
+      "best_for": "High-quality artistic pictures and concept art.",
+      "why_pick": "Known for strong artistic style and atmosphere. Choose it when the look matters more than exact control over details.",
+      "strengths": ["Beautiful, strong style", "Great for concept art", "Active community"],
+      "watch_out": ["Less precise with exact text and layouts", "Check visibility settings: some images may be public depending on plan"],
+      "privacy": { "level": 3, "training": "Review the terms on use of prompts and images.", "location": "Cloud service.", "retention": "See the terms.", "ok_for": ["public"], "notes": "Assume prompts and outputs may be visible unless the settings say otherwise. Never use private photos of people.", "sources": ["midjourney-terms"] },
+      "prompt_tip": "Lead with the subject, then style, lighting and camera, and add an aspect ratio flag.",
+      "price_note": "Paid subscriptions.",
+      "url": "https://www.midjourney.com",
+      "scores": { "images": 5, "design": 3, "ideas": 3 }
+    },
+    {
+      "id": "runway", "name": "Runway", "provider": "Runway", "group": "video", "tier": "mid", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "AI video generation and editing. Confirm current models on runwayml.com.",
+      "best_for": "Generating and editing video clips: changing scenes, extending shots, removing objects.",
+      "why_pick": "The strongest choice when the job is video itself, not just pictures. Good for short clips and video edits.",
+      "strengths": ["Video generation and editing", "Good motion control", "Useful editing tools"],
+      "watch_out": ["Credits limit heavy use", "Results need human review"],
+      "privacy": { "level": 3, "training": "Review the privacy policy on use of uploads and outputs.", "location": "Cloud service.", "retention": "See the privacy policy.", "ok_for": ["public", "personal"], "notes": "Do not upload footage of people or private locations without permission.", "sources": ["runway-privacy"] },
+      "prompt_tip": "Describe the camera move first, then the subject, then the lighting, in one sentence.",
+      "price_note": "Limited free credits; paid plans add credits.",
+      "url": "https://runwayml.com",
+      "scores": { "video": 5, "images": 3, "audio": 2, "design": 2 }
+    },
+    {
+      "id": "suno", "name": "Suno", "provider": "Suno", "group": "audio", "tier": "low", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "AI music generation. Confirm the current models and licence terms on suno.com.",
+      "best_for": "Writing and generating full songs and background tracks from a description.",
+      "why_pick": "Fast way to get a complete track with vocals or instrumentals. Check licence terms before using music commercially.",
+      "strengths": ["Full songs with vocals", "Very quick", "Easy for beginners"],
+      "watch_out": ["Licence rules depend on plan", "Music may resemble existing works; check before publishing"],
+      "privacy": { "level": 3, "training": "Review the policy on how uploads and outputs are used.", "location": "Cloud service.", "retention": "See the privacy policy.", "ok_for": ["public"], "notes": "Do not upload recordings of other people's voices without permission.", "sources": ["suno-privacy"] },
+      "prompt_tip": "Give genre, mood, tempo, instruments and a short structure: intro, verse, chorus.",
+      "price_note": "Free tier with limits; paid plans for commercial use.",
+      "url": "https://suno.com",
+      "scores": { "audio": 5, "ideas": 2 }
+    },
+    {
+      "id": "elevenlabs", "name": "ElevenLabs", "provider": "ElevenLabs", "group": "audio", "tier": "low", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "Voice generation and voice tools. Confirm current features on elevenlabs.io.",
+      "best_for": "Realistic voiceovers, narration and voice translation for videos and podcasts.",
+      "why_pick": "The strongest choice when the job is speech. Use the script you wrote; you control pace and tone.",
+      "strengths": ["Natural voices", "Many languages", "Good for narration"],
+      "watch_out": ["Voice cloning needs consent and clear rules", "Check pronunciation of names"],
+      "privacy": { "level": 3, "training": "Review the policy: voice data and cloning have specific rules.", "location": "Cloud service.", "retention": "See the privacy policy.", "ok_for": ["public"], "notes": "Never clone someone's voice without their permission.", "sources": ["elevenlabs-privacy"] },
+      "prompt_tip": "Write the script with punctuation for pauses, and state the tone (warm, calm, energetic).",
+      "price_note": "Free tier with limits; paid plans for more.",
+      "url": "https://elevenlabs.io",
+      "scores": { "audio": 5, "video": 2, "learning": 2 }
+    },
+    {
+      "id": "sakana-namazu", "name": "Namazu (Sakana AI)", "provider": "Sakana AI", "group": "documents", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "PLACEHOLDER: confirm the model name, release and availability on sakana.ai before publishing.",
+      "best_for": "Small, light model suggested as a free-budget base for creating PDF and document output.",
+      "why_pick": "Small models are cheap to run and suit simple document jobs. Entry is a placeholder until confirmed.",
+      "strengths": ["Small and light", "Suitable for simple document tasks", "Free-budget friendly"],
+      "watch_out": ["Placeholder: confirm details first", "Less reliable on complex tasks"],
+      "privacy": { "level": 0, "training": "Not verified.", "location": "Not verified.", "retention": "Not verified.", "ok_for": ["public"], "notes": "No verified privacy information. Do not use it with personal or confidential data until its policy has been read.", "sources": ["sakana"] },
+      "prompt_tip": "Keep the task small: one document, one format, one instruction at a time.",
       "price_note": "To be confirmed.",
       "url": "https://sakana.ai",
-      "scores": { "writing": 3, "code": 2, "research": 2, "documents": 4, "images": 1, "analysis": 2, "learning": 2, "brainstorm": 2, "conversation": 2 }
+      "scores": { "writing": 2, "documents": 4, "spreadsheets": 2 }
     },
     {
-      "id": "sakana-fugu-max",
-      "name": "Fugu Max 2.0 (Sakana AI)",
-      "provider": "Sakana AI",
-      "tier": "free",
-      "verified": false,
-      "best_for": "Example of a small, free-budget model for light everyday tasks.",
-      "why_pick": "Included as an example of smaller, specialised models that can be cheaper for simple jobs. Placeholder entry: confirm name, capabilities and terms before publishing.",
-      "strengths": ["Low cost", "Good for light, simple tasks"],
-      "watch_out": ["Placeholder: confirm details before publishing", "Not for complex work"],
-      "privacy": { "level": 0, "notes": "No verified privacy information yet. Check the terms before using it with anything personal." },
+      "id": "sakana-fugu-max", "name": "Fugu Max 2.0 (Sakana AI)", "provider": "Sakana AI", "group": "chat", "tier": "free", "verified": false,
+      "last_checked": "2026-12-23", "latest_known": "PLACEHOLDER: confirm the name, capabilities and availability on sakana.ai.",
+      "best_for": "Example of a small, free-budget model for light, everyday tasks.",
+      "why_pick": "Included as an example of small, specialised models that can be cheaper for simple jobs. Placeholder entry.",
+      "strengths": ["Low cost", "Good for light tasks"],
+      "watch_out": ["Placeholder: confirm details first", "Not for complex work"],
+      "privacy": { "level": 0, "training": "Not verified.", "location": "Not verified.", "retention": "Not verified.", "ok_for": ["public"], "notes": "No verified privacy information. Check the terms before using it with anything personal.", "sources": ["sakana"] },
+      "prompt_tip": "Give one clear task per message.",
       "price_note": "To be confirmed.",
       "url": "https://sakana.ai",
-      "scores": { "writing": 3, "code": 3, "research": 2, "documents": 3, "images": 1, "analysis": 3, "learning": 3, "brainstorm": 3, "conversation": 3 }
-    }
-  ],
-
-  "news": [
-    {
-      "date": "2026-12-01",
-      "tag": "Example",
-      "example": true,
-      "title": "EXAMPLE: a new flagship model is released",
-      "text": "Replace this with a real story. Write two or three plain sentences: what changed, who it affects and what the user should do differently."
-    },
-    {
-      "date": "2026-11-15",
-      "tag": "Example",
-      "example": true,
-      "title": "EXAMPLE: pricing or usage limits change",
-      "text": "Price and limit changes are the most useful news for saving money. Update the matching model card in the Models tab when this happens."
+      "scores": { "writing": 3, "ideas": 3, "advice": 3, "learning": 2 }
     }
   ],
 
   "lessons": [
     {
-      "title": "What an AI model really is",
+      "title": "What an AI model is, in one picture",
       "paragraphs": [
-        "An AI model is a very large system that has learned patterns from huge amounts of text, images and code. When you ask a question, it produces the most likely useful answer one small piece at a time.",
-        "This means it is excellent at patterns, language and structure, and it can sound confident even when it is wrong. Think of it as a very well-read assistant who sometimes misremembers, not as a search engine or a calculator."
+        "An AI model is a very large system that has learned patterns from huge amounts of text, pictures, sound and code. When you ask something, it produces the most likely useful answer, one small piece at a time.",
+        "It is excellent at patterns, language and structure, and it can sound confident even when it is wrong. Think of it as a very well-read assistant who sometimes misremembers. It is not a search engine or a calculator, although many tools now connect to both."
       ],
-      "try": "Ask the same question on two different tools and compare the answers. Where they disagree, that is where to check the facts."
+      "try": "Ask the same question to two different tools. Where they disagree is where you should check the facts."
     },
     {
-      "title": "Why the wording of your request changes everything",
+      "title": "How a model learns",
       "paragraphs": [
-        "The AI only knows what you tell it. A short, vague request forces it to guess the audience, the length, the tone and the goal. Each guess is a chance to miss what you wanted.",
-        "A clear request names the job, the reader, the format and the limits. You do not need special words or tricks. You need to say what you would tell a new colleague."
+        "Training happens in stages. First the model reads a very large amount of material and learns to predict what comes next. This is where its general knowledge and language skill come from.",
+        "Then people guide it: they show good and bad answers, and teach it to follow instructions and to be helpful and safe. The result is a model that can hold a conversation rather than just continue text."
+      ],
+      "try": "Notice the difference between a raw autocomplete and a chat assistant: ask a simple question and see whether the answer addresses you directly."
+    },
+    {
+      "title": "Tokens: how the AI reads and why length matters",
+      "paragraphs": [
+        "AI models do not read words as we do. They split text into tokens, which are pieces of words, roughly three or four letters on average. Your message, the AI's answer and any files all count as tokens.",
+        "More tokens means more processing, more time and usually more cost. This is why long files and very long chats can make a tool slower or hit usage limits."
+      ],
+      "try": "Start a new chat when a conversation gets very long. A short, fresh message with the key facts often works better than a huge thread."
+    },
+    {
+      "title": "The context window: what the AI can see at once",
+      "paragraphs": [
+        "The context window is the amount of text the model can consider in one go: your instructions, the conversation, and any files. Each model has a limit, and some are much larger than others.",
+        "If something important falls outside the window, the model cannot use it. Paste the key sections again, or ask the tool to focus on a named part of the document."
+      ],
+      "try": "Upload a long PDF and ask about one specific chapter. A focused question beats 'summarise everything'."
+    },
+    {
+      "title": "Last update and knowledge cutoff: why AI can be out of date",
+      "paragraphs": [
+        "A model learns from data up to a certain date, called its knowledge cutoff. After that it does not know new events, prices or releases unless the tool gives it live search.",
+        "Models also get updated versions over time. The same name can mean a different model after an update. That is why this site shows a 'last checked' date on each tool, and why you should check the official site before making a decision on price or features."
+      ],
+      "try": "Ask a tool for the latest news on a topic. If it has no search, it should say so. A tool with search should give you dated sources."
+    },
+    {
+      "title": "Why AI makes things up, and how to check",
+      "paragraphs": [
+        "AI can invent facts, names, quotes and links with complete confidence. This is called hallucination. It is more likely with obscure topics, precise numbers and anything after the model's knowledge cutoff.",
+        "Check anything important against a primary source. Ask for sources and dates, then open them. If a link does not exist or does not say what the AI claims, treat the whole answer with suspicion."
+      ],
+      "try": "Ask a tool for three sources on a topic you know well. Check each one and notice what fails."
+    },
+    {
+      "title": "Reasoning models versus quick models",
+      "paragraphs": [
+        "Some tools offer a deeper mode that spends more time working through a problem before answering. This helps with maths, planning, and tricky code, but it is slower and usually costs more.",
+        "Quick models are ideal for short, simple or repetitive tasks. The skill is choosing the right speed for the job."
+      ],
+      "try": "Ask a tricky logic puzzle in quick mode, then in deep mode. Compare the time and the accuracy."
+    },
+    {
+      "title": "One AI does not do everything: the specialists",
+      "paragraphs": [
+        "Chat assistants are generalists. For pictures, video, music and voice, specialist tools usually produce better results. Some are built into one of the big chat tools, and others are standalone.",
+        "For PDFs and design, a general assistant can write the text, while a design tool or a document tool lays it out. Matching the tool to the output is the single biggest improvement most people can make."
+      ],
+      "try": "Use the Quick Pick tab and choose a job you usually do with the wrong tool. Compare the recommendation with what you did before."
+    },
+    {
+      "title": "Plans, limits and why the biggest model is not always the best buy",
+      "paragraphs": [
+        "Premium models cost more to run, and plans have usage limits. Using the top model for a simple task is like hiring a surgeon to hang a shelf: you pay more and wait longer for the same result.",
+        "Use a small, fast model for simple and repetitive work. Save the top model for hard problems where a mistake would cost you time or money."
+      ],
+      "try": "Start with a cheaper model. Move up only when the answer is not good enough, and note what was missing."
+    },
+    {
+      "title": "Writing a prompt: the five parts",
+      "paragraphs": [
+        "A strong prompt usually has five parts: a role, the task, the context, the format, and a check. You do not always need all five, but serious work benefits from them.",
+        "The AI only knows what you tell it. A clear request names the job, the reader, the format and the limits, the same way you would brief a new colleague."
       ],
       "example": {
         "weak": "write an email about the delay",
-        "strong": "Write a short, calm email to a client explaining that our delivery is 3 days late. Apologise once, give the new date (Monday 5 January), and offer a 10% discount. Keep it under 120 words and friendly but professional."
+        "strong": "Act as a customer service lead. Write a short, calm email to a client explaining that delivery is 3 days late. Apologise once, give the new date (Monday 5 January) and offer 10% off. Under 120 words, friendly but professional."
       },
-      "try": "Take a request you usually type and add three things: who reads it, how long it should be, and what it must include."
+      "try": "Take the last request you typed and add the five parts. Compare the two answers."
     },
     {
-      "title": "The five parts of a strong prompt",
+      "title": "Privacy basics: where your words go",
       "paragraphs": [
-        "Most good prompts have five parts: a role (who the AI should act as), the task, the context (your situation), the format (how the answer should look), and a check (how you want it to verify itself).",
-        "You do not always need all five. A simple question may need only the task. A serious piece of work benefits from all of them. The site's Advisor writes this structure for you, using the category of your job."
+        "When you use an AI tool, your text is sent to a company's servers and may be stored for a time. Some companies use conversations to improve their models unless you switch that off.",
+        "Ask three questions before you paste anything: Is this model allowed to use my data for training? Where is the data stored? How long is it kept? The Privacy tab answers these for each tool, with the source."
       ],
-      "try": "Pick the last thing you asked an AI. Rewrite it with the five parts and compare the results."
-    },
-    {
-      "title": "Why different AIs are good at different jobs",
-      "paragraphs": [
-        "Each tool is trained and tuned differently. Some are stronger at writing, some at code, some at searching the live web, and some at creating images. Their features also differ: file uploads, search, memory, and integration with apps like Google Drive.",
-        "Choosing the right tool is like choosing a vehicle. A van is great for moving furniture, but a bicycle is better for a short trip. Use the Advisor to match the job to the tool, instead of using one tool for everything."
-      ],
-      "try": "List the three jobs you do most with AI. Check the Models tab and see which tool scores highest for each."
-    },
-    {
-      "title": "Why the biggest model is not always the best buy",
-      "paragraphs": [
-        "Premium models cost more to run, and plans have usage limits. Spending premium on a simple task is like hiring a surgeon to put up a shelf. You pay more and wait longer for the same result.",
-        "Use a small, fast model for simple, repetitive work. Save the top model for hard problems where a mistake would cost you time or money. This single habit can cut your AI spend substantially."
-      ],
-      "try": "Next time, start with the cheaper model. Only move up if the answer is not good enough, and note what was missing."
-    },
-    {
-      "title": "When AI makes things up, and how to check",
-      "paragraphs": [
-        "AI can invent facts, names, quotes and links with complete confidence. This is called hallucination. It is more likely with obscure topics, specific numbers and anything after the model's training.",
-        "Check anything important against a primary source. Ask the AI for sources and dates, then open them yourself. If a link does not exist or does not say what the AI claims, treat the whole answer with suspicion."
-      ],
-      "try": "Ask a tool for three sources on a topic you know well. Check each one. Notice what fails."
-    },
-    {
-      "title": "Your privacy checklist before pasting anything",
-      "paragraphs": [
-        "Before you paste text, ask yourself whether you would be comfortable if it became public or was read by a stranger. Remove names, account numbers, addresses, health details and client information first.",
-        "Then check the training setting of the tool you use. The Privacy tab explains the basics for each tool."
-      ],
-      "try": "Open the settings of the AI tool you use most and find the option about using your chats to improve the model."
+      "try": "Open the settings of your most-used AI tool and find the option about using your chats to improve the model."
     }
   ],
 
-  "privacy_intro": "When you use an AI tool, your text is sent to a company's servers and may be stored for some time. Some companies use it to improve their models unless you turn that off. The levels below are a quick guide to how much control and transparency each tool gives by default. They are not a verdict, and policies change often, so check the official terms before you rely on any of them.",
+  "privacy_intro": "Every time you type into an AI tool, your words leave your device and are processed on a company's servers. Each company has its own rules on how long it keeps that data, whether it uses it to train future models, and who can see it. The table below summarises those rules for each tool, with links to the official policy. It is a guide, not legal advice, and policies change.",
 
   "privacy_rules": [
-    {
-      "title": "Never paste secrets",
-      "text": "Passwords, bank details, ID numbers, private keys and login codes should never go into any AI chat."
-    },
-    {
-      "title": "Anonymise client and personal data",
-      "text": "Replace real names, addresses and reference numbers with placeholders like [Client A] before you ask for help."
-    },
-    {
-      "title": "Turn off training when you can",
-      "text": "On consumer plans, look for a setting about using your conversations to improve models, and switch it off if you prefer."
-    },
-    {
-      "title": "Use business plans for company data",
-      "text": "Team, business and enterprise plans usually promise not to train on your data. Check the current terms before you upload company documents."
-    },
-    {
-      "title": "Remember the output can contain inputs",
-      "text": "If you paste someone else's confidential text, the AI's answer may repeat it. Treat the output with the same care as the input."
-    },
-    {
-      "title": "Ask what happens to deleted chats",
-      "text": "Deleting a chat in the app does not always mean it is deleted from the company's servers immediately. Read the retention section of each policy."
-    }
+    { "title": "Never paste secrets", "text": "Passwords, bank details, ID numbers, private keys and login codes should never go into any AI chat." },
+    { "title": "Anonymise client and personal data", "text": "Replace real names, addresses and reference numbers with placeholders such as [Client A] before asking for help." },
+    { "title": "Turn off training where you can", "text": "On consumer plans, look for a setting about using your conversations to improve models and switch it off if you prefer." },
+    { "title": "Use business plans for company data", "text": "Team, business and enterprise plans usually promise not to train on your data by default. Check the current terms before you upload company files." },
+    { "title": "Remember outputs can repeat inputs", "text": "If you paste someone else's confidential text, the answer may repeat it. Treat the output with the same care as the input." },
+    { "title": "Deleting is not always instant", "text": "Deleting a chat in an app does not always remove it from the company's servers straight away. Read the retention section of each policy." }
+  ],
+
+  "news": [
+    { "date": "2026-12-01", "tag": "Example", "example": true, "title": "EXAMPLE: a new flagship model is released", "text": "Replace with a real story: what changed, who it affects, and what the user should do differently." },
+    { "date": "2026-11-15", "tag": "Example", "example": true, "title": "EXAMPLE: pricing or usage limits change", "text": "Price and limit changes are the most useful news for saving money. Update the matching model card when this happens." }
   ]
 }
