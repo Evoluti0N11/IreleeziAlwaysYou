@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compass &amp; Ink · Find the right AI for your work</title>
+  <meta name="description" content="Tell us the job. We point you to the right AI, the right plan for your budget, and a better way to ask it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">Compass<span>&amp;</span>Ink</div>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab on" data-tab="advisor">Advisor</button>
+    <button class="tab" data-tab="models">Models</button>
+    <button class="tab" data-tab="learn">Learn</button>
+    <button class="tab" data-tab="privacy">Privacy</button>
+    <button class="tab" data-tab="news">News</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ADVISOR -->
+  <section id="tab-advisor" class="panel active">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Find the AI that fits the job</p>
+        <h1>Tell us the job.<br><em>We pick the tool.</em></h1>
+        <p class="sub">Describe what you need in your own words. We point you to the AI that handles that kind of work best, the plan that will not waste your money, and a better way to ask it.</p>
+      </div>
+      <svg class="compass" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#1c1a17" stroke-width="2"/>
+        <circle cx="100" cy="100" r="62" fill="none" stroke="#d8cdb8" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g stroke="#1c1a17" stroke-width="1.5">
+          <line x1="100" y1="8" x2="100" y2="192"/>
+          <line x1="8" y1="100" x2="192" y2="100"/>
+        </g>
+        <polygon points="100,28 110,100 100,172 90,100" fill="#c8502a"/>
+        <polygon points="100,100 90,100 100,172" fill="#1c1a17" opacity=".15"/>
+        <text x="100" y="24" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="#1c1a17">N</text>
+        <circle cx="100" cy="100" r="5" fill="#1c1a17"/>
+      </svg>
+    </div>
+
+    <div class="desk">
+      <label for="task">1 · Describe the job</label>
+      <textarea id="task" rows="4" placeholder="e.g. I answer 30 customer emails a day in English and Portuguese and want them to sound warmer."></textarea>
+
+      <div class="chips" aria-label="Examples">
+        <button class="chip" data-example="Write a professional email in Spanish asking a client to move a meeting">Write an email</button>
+        <button class="chip" data-example="Summarise a 40-page PDF report into a one-page briefing">Summarise a PDF</button>
+        <button class="chip" data-example="Find recent news about solar energy prices, with sources">Find latest news</button>
+        <button class="chip" data-example="Fix this Python error: my loop never ends">Fix code</button>
+        <button class="chip" data-example="Analyse my monthly sales spreadsheet and find the trends">Analyse numbers</button>
+        <button class="chip" data-example="Give me 10 names for a small bakery that sells vegan cakes">Brainstorm ideas</button>
+        <button class="chip" data-example="Explain how vaccines work so my 10 year old understands">Explain simply</button>
+      </div>
+
+      <div class="row3">
+        <div>
+          <label for="budget">2 · Budget</label>
+          <select id="budget">
+            <option value="free">Free only</option>
+            <option value="low">Low cost</option>
+            <option value="mid" selected>Paid, mid-range</option>
+            <option value="high">Premium is fine</option>
+          </select>
+        </div>
+        <div>
+          <label for="privacy">3 · What is in it?</label>
+          <select id="privacy">
+            <option value="public">General or public info</option>
+            <option value="personal">Personal details</option>
+            <option value="confidential">Work, clients, health or legal</option>
+          </select>
+        </div>
+        <div>
+          <span class="label">4 · Extras</span>
+          <label class="check"><input type="checkbox" id="recent"> I need the latest information</label>
+        </div>
+      </div>
+
+      <div class="files">
+        <span class="label" style="margin:0">I will also upload:</span>
+        <label><input type="checkbox" id="f-docs"> PDF or Word file</label>
+        <label><input type="checkbox" id="f-sheets"> Spreadsheet</label>
+        <label><input type="checkbox" id="f-images"> Images</label>
+      </div>
+
+      <button id="go" class="btn">Show me the right AI</button>
+    </div>
+
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <!-- MODELS -->
+  <section id="tab-models" class="panel">
+    <div class="hero single">
+      <p class="eyebrow">The directory</p>
+      <h1>Every tool, <em>in plain terms.</em></h1>
+      <p class="sub">Bars show how well each tool handles each kind of work, on a scale from 0 to 5. The dashed cards are placeholders still to be checked.</p>
+    </div>
+    <div id="models-list" class="cards"></div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="tab-learn" class="panel">
+    <div class="hero single">
+      <p class="eyebrow">The learning centre</p>
+      <h1>Understand the AI, <em>so it works for you.</em></h1>
+      <p class="sub">No jargon needed. Open a lesson, read it, then try the example yourself.</p>
+    </div>
+    <div id="learn-list"></div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="tab-privacy" class="panel">
+    <div class="hero single">
+      <p class="eyebrow">Before you paste anything</p>
+      <h1>Your words, <em>where do they go?</em></h1>
+      <p class="sub" id="privacy-intro"></p>
+    </div>
+    <h2 class="section-title">Golden rules</h2>
+    <div id="privacy-rules" class="cards"></div>
+    <h2 class="section-title">Each tool's privacy level</h2>
+    <div id="privacy-list" class="cards"></div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="tab-news" class="panel">
+    <div class="hero single">
+      <p class="eyebrow">What changed</p>
+      <h1>New models, <em>new prices, new rules.</em></h1>
+      <p class="sub">Edit <code>data/models.json</code> on GitHub to add a story. Items marked as examples are placeholders.</p>
+    </div>
+    <div id="news-list" class="cards"></div>
+  </section>
+
+</main>
+
+<footer>
+  Compass &amp; Ink is a static site. No tracking, no cookies, no accounts. Your text stays in your browser and is never sent anywhere.
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
